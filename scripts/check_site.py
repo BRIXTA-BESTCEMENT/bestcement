@@ -26,7 +26,7 @@ assert len(parser.ids) >= 3, "Expected semantic page sections"
 for href in parser.links:
     if href.startswith("#") and href != "#":
         assert href[1:] in parser.ids, f"Broken anchor: {href}"
-for file in ("styles.css", "reader.js", "best-cement-logo.png", "documents/nclt-order-cp-ib-40-gb-2026.pdf"):
+for file in ("styles.css", "reader.js", "best-cement-logo.png", "documents/nclt-order-cp-ib-40-gb-2026.pdf", "documents/no-work-no-pay-notice-2026-11-01.pdf"):
     assert (SITE / file).is_file(), f"Missing asset: {file}"
 import re
 for slug in re.findall(r'slug: "([a-z0-9-]+)"', (SITE / "reader.js").read_text()):
